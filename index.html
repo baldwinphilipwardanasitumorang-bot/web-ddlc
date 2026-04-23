@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi!!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: lightskyblue;
+    color: white;
+    overflow: hidden;
+}
+
+.glitch {
+    animation: glitchMove 0.05s infinite;
+}
+
+@keyframes glitchMove {
+    0% { transform: translate(0); }
+    20% { transform: translate(-15px, 10px) skewX(5deg); }
+    40% { transform: translate(15px, -10px) skewY(-5deg); }
+    60% { transform: translate(-10px, 5px); }
+    80% { transform: translate(10px, -5px); }
+    100% { transform: translate(0); }
+}
+
+.glitch-text {
+    position: relative;
+    color: white;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.glitch-text::before {
+    color: red;
+    transform: translate(3px, 0);
+    opacity: 0.7;
+}
+
+.glitch-text::after {
+    color: cyan;
+    transform: translate(-3px, 0);
+    opacity: 0.7;
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0);
+    pointer-events: none;
+}
+
+.flash {
+    animation: flash 0.2s;
+}
+
+@keyframes flash {
+    0% { background: white; }
+    100% { background: transparent; }
+}
+
+.container {
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    z-index: 2;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+p {
+    margin-top: 10px;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: #ff7eb3;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="overlay" class="overlay"></div>
+
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/BUWuDdfe7v4?autoplay=1&loop=1&playlist=BUWuDdfe7v4"
+allow="autoplay"></iframe>
+
+<div class="container">
+    <h1 id="title">❤️ Ehehehe~</h1>
+    <p id="text">Your happiness is really important to me, you know!</p>
+    <button class="btn" onclick="glitch()">Click Me!</button>
+</div>
+
+<script>
+function randomText() {
+    const chars = "HAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTSHAPPYTHOUGHTS";
+    let result = "";
+    for (let i = 0; i < 20; i++) {
+        result += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return result;
+}
+
+function glitch() {
+
+    alert("happy thoughts");
+
+    document.getElementById("music").src = "";
+
+    let body = document.body;
+    let overlay = document.getElementById("overlay");
+    let title = document.getElementById("title");
+    let text = document.getElementById("text");
+
+    setTimeout(() => {
+
+        body.classList.add("glitch");
+        title.classList.add("glitch-text");
+
+        overlay.style.background = "rgba(0,0,0,0.8)";
+
+        body.classList.add("flash");
+        setTimeout(() => body.classList.remove("flash"), 200);
+
+        title.innerText = "I JUST WANT YOU TO BE HAPPY";
+        title.setAttribute("data-text", title.innerText);
+
+        setInterval(() => {
+            let t = randomText();
+            title.innerText = t;
+            title.setAttribute("data-text", t);
+
+            text.innerText = randomText();
+        }, 80);
+
+        setInterval(() => {
+            overlay.style.background =
+                Math.random() > 0.5
+                ? "rgba(0,0,0,0.9)"
+                : "rgba(0,0,0,0.6)";
+        }, 100);
+
+    }, 0); 
+
+}
+</script>
+
+</body>
+</html>
